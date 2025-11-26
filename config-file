@@ -1,0 +1,129 @@
+local wezterm = require("wezterm")
+
+-- Build config table
+local config = wezterm.config_builder()
+
+-- ---------------------------------------------------------
+--  FONT SETTINGS
+-- ---------------------------------------------------------
+config.font = wezterm.font("JetBrainsMono Nerd Font Mono")
+config.font_size = 19
+
+-- ---------------------------------------------------------
+--  WINDOW + UI SETTINGS
+-- ---------------------------------------------------------
+config.enable_tab_bar = true
+config.use_fancy_tab_bar = false
+config.hide_tab_bar_if_only_one_tab = false
+
+config.window_decorations = "TITLE | RESIZE"
+config.window_background_opacity = 1
+config.window_padding = {
+  left = 8,
+  right = 8,
+  top = 4,
+  bottom = 4,
+}
+
+-- Default window size (good for LazyVim + Helix)
+config.initial_cols = 140
+config.initial_rows = 40
+
+-- ---------------------------------------------------------
+--  COLORSCHEME
+-- ---------------------------------------------------------
+config.colors = {
+  foreground = "#CBE0F0",
+  background = "#011423",
+  cursor_bg = "#47FF9C",
+  cursor_border = "#47FF9C",
+  cursor_fg = "#011423",
+  selection_bg = "#033259",
+  selection_fg = "#CBE0F0",
+  ansi = {
+    "#214969", "#E52E2E", "#44FFB1", "#FFE073",
+    "#0FC5ED", "#a277ff", "#24EAF7", "#24EAF7"
+  },
+    brights = {
+    "#214969", "#E52E2E", "#44FFB1", "#FFE073",
+    "#A277FF", "#a277ff", "#24EAF7", "#24EAF7"
+  },
+}
+
+-- ---------------------------------------------------------
+--  WSL AUTOSTART
+-- ---------------------------------------------------------
+config.default_prog = {
+  "wsl.exe",
+  "-d", "Ubuntu-24.04",
+  "--cd", "/home/eachflounder967",
+}
+-- You will have to adjust this for your own WSL distro and home path.
+-- ---------------------------------------------------------
+--  KEYBINDINGS (CTRL+SHIFT SAFE SET)
+-- ---------------------------------------------------------
+config.keys = {
+  -- Split panes
+  { key = "D", mods = "CTRL|SHIFT",
+    action = wezterm.action.SplitHorizontal({ domain = "CurrentPaneDomain" }) },
+  { key = "E", mods = "CTRL|SHIFT",
+    action = wezterm.action.SplitVertical({ domain = "CurrentPaneDomain" }) },
+
+  -- Pane navigation
+  { key = "LeftArrow",  mods = "CTRL|SHIFT",
+    action = wezterm.action.ActivatePaneDirection("Left") },
+  { key = "RightArrow", mods = "CTRL|SHIFT",
+    action = wezterm.action.ActivatePaneDirection("Right") },
+  { key = "UpArrow",    mods = "CTRL|SHIFT",
+    action = wezterm.action.ActivatePaneDirection("Up") },
+  { key = "DownArrow",  mods = "CTRL|SHIFT",
+    action = wezterm.action.ActivatePaneDirection("Down") },
+
+  -- Pane resizing
+  { key = "H", mods = "CTRL|SHIFT",
+    action = wezterm.action.AdjustPaneSize({ "Left", 5 }) },
+  { key = "L", mods = "CTRL|SHIFT",
+    action = wezterm.action.AdjustPaneSize({ "Right", 5 }) },
+  { key = "K", mods = "CTRL|SHIFT",
+    action = wezterm.action.AdjustPaneSize({ "Up", 2 }) },
+  { key = "J", mods = "CTRL|SHIFT",
+    action = wezterm.action.AdjustPaneSize({ "Down", 2 }) },
+
+  -- Tabs
+  { key = "T", mods = "CTRL|SHIFT",
+    action = wezterm.action.SpawnTab("CurrentPaneDomain") },
+  { key = "W", mods = "CTRL|SHIFT",
+    action = wezterm.action.CloseCurrentTab({ confirm = true }) },
+
+  -- Switch tabs
+  { key = "PageUp",   mods = "CTRL|SHIFT",
+    action = wezterm.action.ActivateTabRelative(-1) },
+  { key = "PageDown", mods = "CTRL|SHIFT",
+    action = wezterm.action.ActivateTabRelative(1) },
+}
+
+-- ---------------------------------------------------------
+--  OPTIONAL ALT BINDINGS (DISABLED)
+-- ---------------------------------------------------------
+-- These do nothing until you remove the "--" from each line.
+-- config.keys = {
+--   { key = "d", mods = "ALT",
+--     action = wezterm.action.SplitHorizontal({ domain = "CurrentPaneDomain" }) },
+--   { key = "e", mods = "ALT",
+--     action = wezterm.action.SplitVertical({ domain = "CurrentPaneDomain" }) },
+--   { key = "h", mods = "ALT",
+--     action = wezterm.action.AdjustPaneSize({ "Left", 5 }) },
+--   { key = "l", mods = "ALT",
+--     action = wezterm.action.AdjustPaneSize({ "Right", 5 }) },
+--   { key = "k", mods = "ALT",
+--     action = wezterm.action.AdjustPaneSize({ "Up", 2 }) },
+--   { key = "j", mods = "ALT",
+--     action = wezterm.action.AdjustPaneSize({ "Down", 2 }) },
+-- }
+-- website and youtube video on what I installed. I did not install tmux
+-- https://www.josean.com/posts/how-to-setup-wezterm-terminal
+-- https://www.youtube.com/watch?v=TTgQV21X0SQ&t=595s
+-- ---------------------------------------------------------
+--  FINAL RETURN
+-- ---------------------------------------------------------
+return config
